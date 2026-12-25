@@ -63,6 +63,11 @@ const nextConfig: NextConfig = {
         source: '/models/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
+      // Wallpapers in public/wallpapers carry a version in the file name (e.g. dunes-v1.webp).
+      {
+        source: '/wallpapers/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
       // The in-browser Linux (v86) files in public/linux carry a version in the file name (e.g. buildroot-v1.bin).
       {
         source: '/linux/:path*',

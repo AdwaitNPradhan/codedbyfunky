@@ -5,6 +5,7 @@ import { AnimatePresence } from 'motion/react'
 import dynamic from 'next/dynamic'
 import { ACCENTS, WALLS } from '../types'
 import { canRunWallpaper3D } from '../hooks'
+import { wallImage } from '../walls'
 import { ICON_EVENT } from './DesktopIcons'
 import { isTypingTarget } from '../util'
 import { useOS } from '../store'
@@ -61,7 +62,8 @@ export function Desktop({ stagger }: { stagger: boolean }) {
   const lastConfetti = useRef(0)
 
   // 3D wallpaper: only after first paint and a short idle, only when the device can take it.
-  const want3d = os.settings.wall3d && !os.reduced && !os.mobile
+  // Image wallpapers have no 3D scene.
+  const want3d = os.settings.wall3d && !os.reduced && !os.mobile && !wallImage(os.settings.wall)
   const [wall3d, setWall3d] = useState(false)
   useEffect(() => {
     if (!want3d) return setWall3d(false)
@@ -122,10 +124,11 @@ export function Desktop({ stagger }: { stagger: boolean }) {
 
   const ctxItems: MenuItem[] = [
     {
-      label: 'Change wallpaper',
+      label: 'Next wallpaper',
       onSelect: () =>
         os.setSettings({ wall: WALLS[(WALLS.indexOf(os.settings.wall) + 1) % WALLS.length] }),
     },
+    { label: 'Choose wallpaper…', onSelect: () => os.open('settings') },
     {
       label: 'Change accent',
       onSelect: () =>

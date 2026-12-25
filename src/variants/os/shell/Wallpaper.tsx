@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo } from 'react'
 import { m, useMotionValue, useSpring, useTransform } from 'motion/react'
+import { useOS } from '../store'
+import { wallImage } from '../walls'
 import styles from '../os.module.css'
 
 /** Stepped (pixel) skyline path. Integer coordinates so server and client agree. */
@@ -28,6 +30,7 @@ export function Wallpaper({
   flat3d?: boolean
   children?: React.ReactNode
 }) {
+  const image = wallImage(useOS().settings.wall)
   const px = useMotionValue(0)
   const py = useMotionValue(0)
   const sx = useSpring(px, { stiffness: 60, damping: 20, mass: 1 })
@@ -56,6 +59,23 @@ export function Wallpaper({
     }),
     [],
   )
+
+  if (image)
+    return (
+      <div className={styles.wall} aria-hidden="true">
+        <m.img
+          key={image.src}
+          className={styles.wallImg}
+          src={image.src}
+          srcSet={image.srcSet}
+          // The image covers the screen, so a tall phone needs the width of a 16:9 image at full height.
+          sizes="max(100vw, 178vh)"
+          alt=""
+          draggable={false}
+          style={{ x: parallax ? mx : 0 }}
+        />
+      </div>
+    )
 
   return (
     <div className={styles.wall} aria-hidden="true" data-3d={flat3d}>

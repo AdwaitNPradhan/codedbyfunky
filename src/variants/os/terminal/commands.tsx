@@ -797,7 +797,7 @@ export const COMMANDS: Record<string, Cmd> = {
   },
   theme: {
     desc: 'change wallpaper or accent',
-    usage: 'theme <teal|ember|slate> | theme accent <orange|sun|mint|rose>',
+    usage: 'theme <name> | theme accent <orange|sun|mint|rose>',
     run: (args, { os }) => {
       if (!args.length)
         return `wallpaper: ${WALLS.join(', ')} (now ${os.settings.wall}). accent: ${ACCENTS.join(', ')} (now ${os.settings.accent}). usage: theme <name> | theme accent <name>`

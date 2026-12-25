@@ -1440,11 +1440,52 @@ button.th:hover {
   height: 18px;
   accent-color: var(--chrome-ink);
 }
-.wallSwatch,
 .accentSwatch {
   width: 28px;
   height: 18px;
   border: 2px solid var(--chrome-ink);
+}
+.wallGroup {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  color: var(--chrome-dim);
+}
+.walls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 10px;
+}
+.wallTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.wallTile input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.wallSwatch {
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--chrome-ink);
+  border-radius: 4px;
+  background-size: cover;
+  background-position: center;
+}
+.wallTile input:checked + .wallSwatch {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.wallTile input:focus-visible + .wallSwatch {
+  outline: 2px dotted var(--chrome-ink);
+  outline-offset: 4px;
 }
 .wallSwatch[data-wall='teal'] {
   background: linear-gradient(160deg, #16222e, #1f4e54 55%, #2f6f6a);

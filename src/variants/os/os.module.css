@@ -56,6 +56,54 @@
   --desk-3: #4b6272;
   --title-on: #2c3b47;
 }
+.root[data-wall='ridges'] {
+  --desk-1: #141c33;
+  --desk-2: #5a3a4c;
+  --desk-3: #c07a68;
+  --title-on: #4b3345;
+}
+.root[data-wall='dunes'] {
+  --desk-1: #4a2a1c;
+  --desk-2: #a35a34;
+  --desk-3: #e6a06c;
+  --title-on: #7a4226;
+}
+.root[data-wall='paper'] {
+  --desk-1: #10252b;
+  --desk-2: #1f4e54;
+  --desk-3: #f2a05a;
+  --title-on: #1f4e54;
+}
+.root[data-wall='planet'] {
+  --desk-1: #0a0e1e;
+  --desk-2: #1b2c44;
+  --desk-3: #6a3348;
+  --title-on: #233750;
+}
+.root[data-wall='kangchenjunga'] {
+  --desk-1: #040a24;
+  --desk-2: #0a1c5a;
+  --desk-3: #2a4a94;
+  --title-on: #142a66;
+}
+.root[data-wall='sunrise'] {
+  --desk-1: #1c0f08;
+  --desk-2: #7a4216;
+  --desk-3: #e09a48;
+  --title-on: #6b3a16;
+}
+.root[data-wall='dusk'] {
+  --desk-1: #120e1c;
+  --desk-2: #3a3358;
+  --desk-3: #b08048;
+  --title-on: #3a3358;
+}
+.root[data-wall='boats'] {
+  --desk-1: #14200e;
+  --desk-2: #3f5a34;
+  --desk-3: #93a86c;
+  --title-on: #35502f;
+}
 .root[data-accent='sun'] {
   --accent: #ffc83d;
 }
@@ -138,6 +186,16 @@
 }
 .wallLayer {
   transition: opacity 0.6s linear;
+}
+.wallImg {
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: calc(100% + 16px);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  animation: fadeIn 0.35s linear both;
 }
 .hillFar {
   fill: color-mix(in srgb, var(--desk-3) 62%, var(--desk-2));
@@ -397,7 +455,13 @@
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7);
   pointer-events: none;
 }
-.dicon[aria-selected='true'] .cap {
+/* Image wallpapers can be bright, so the label gets its own backing. */
+.wall:has(.wallImg) ~ .icons .cap {
+  background: rgba(18, 20, 26, 0.62);
+  text-shadow: none;
+}
+.icons .dicon[aria-selected='true'] .cap,
+.wall:has(.wallImg) ~ .icons .dicon[aria-selected='true'] .cap {
   background: var(--accent);
   color: var(--accent-ink);
   text-shadow: none;
@@ -1172,6 +1236,16 @@
   line-height: 1.15;
   text-align: center;
   text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.7);
+}
+/* The same backing as the desktop icon labels. */
+.wall:has(.wallImg) ~ .home .hcap {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgba(18, 20, 26, 0.62);
+  text-shadow: none;
+}
+.hcap {
+  max-width: 100%;
 }
 .hicon svg {
   filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.45));

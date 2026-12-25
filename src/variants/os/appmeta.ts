@@ -46,7 +46,7 @@ export const META: Record<AppId, Meta> = {
   terminal: { label: 'Terminal', icon: 'terminal', w: 660, h: 420, title: () => 'Terminal' },
   mail: { label: 'Mail', icon: 'mail', w: 620, h: 520, title: () => 'Mail' },
   resume: { label: 'Resume.pdf', icon: 'pdf', w: 660, h: 580, title: () => 'Resume.pdf' },
-  settings: { label: 'Settings', icon: 'settings', w: 480, h: 420, title: () => 'Settings' },
+  settings: { label: 'Settings', icon: 'settings', w: 520, h: 560, title: () => 'Settings' },
   spotify: {
     label: 'Spotify',
     icon: 'spotify',

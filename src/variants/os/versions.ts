@@ -4,7 +4,7 @@ import type { IconName } from './icons'
 export type VersionKey = 'blueprint' | 'darkroom' | 'arcade' | 'orbit'
 
 export type VersionFile = {
-  /** File name shown on the desktop, in Files and in the terminal. */
+  /** File name shown in Files and in the terminal. */
   file: string
   key: VersionKey
   /** Short name of the design. */
@@ -14,8 +14,8 @@ export type VersionFile = {
   icon: IconName
   /** Fake "last modified" date (ISO). It is a joke, not a git date. */
   modified: string
-  /** Also shown as an icon on the desktop. */
-  desktop: boolean
+  /** False for the joke copy. The plain page lists only the originals. */
+  original: boolean
 }
 
 export const SITE_HOST = 'codedbyfunky.com'
@@ -28,7 +28,7 @@ export const VERSION_FILES: VersionFile[] = [
     note: 'The prototype. Engineering drawing, grid paper, exploded views.',
     icon: 'v_blueprint',
     modified: '2025-03-09',
-    desktop: true,
+    original: true,
   },
   {
     file: 'personal_website_v1.html',
@@ -37,7 +37,7 @@ export const VERSION_FILES: VersionFile[] = [
     note: 'Version 1. A photographer’s darkroom. Film grain, red safelight.',
     icon: 'v_darkroom',
     modified: '2025-08-17',
-    desktop: true,
+    original: true,
   },
   {
     file: 'final.html',
@@ -46,7 +46,7 @@ export const VERSION_FILES: VersionFile[] = [
     note: 'The final one. Stickers, toys, confetti, and games.',
     icon: 'v_arcade',
     modified: '2026-02-02',
-    desktop: true,
+    original: true,
   },
   {
     file: 'final_final.html',
@@ -55,7 +55,7 @@ export const VERSION_FILES: VersionFile[] = [
     note: 'The final final one. A 3D walk through space. Wants a GPU.',
     icon: 'v_orbit',
     modified: '2026-10-30',
-    desktop: true,
+    original: true,
   },
   {
     file: 'final_final_FINAL(2).html',
@@ -64,7 +64,7 @@ export const VERSION_FILES: VersionFile[] = [
     note: 'Copy of final_final.html. Identical. Probably.',
     icon: 'v_orbit',
     modified: '2026-11-02',
-    desktop: false,
+    original: false,
   },
 ]
 

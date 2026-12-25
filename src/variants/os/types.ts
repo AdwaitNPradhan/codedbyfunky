@@ -1,3 +1,7 @@
+import type { Wall } from './walls'
+
+export { WALLS, type Wall } from './walls'
+
 export type AppId =
   | 'about'
   | 'files'
@@ -39,7 +43,6 @@ export type WinState = {
   geoTick: number
 }
 
-export type Wall = 'teal' | 'ember' | 'slate'
 export type Accent = 'orange' | 'sun' | 'mint' | 'rose'
 
 export type Settings = {
@@ -58,7 +61,6 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: false,
   wall3d: true,
 }
-export const WALLS: Wall[] = ['teal', 'ember', 'slate']
 export const ACCENTS: Accent[] = ['orange', 'sun', 'mint', 'rose']
 
 /** Props every app component receives. Data and OS actions come from `useOS()`. */

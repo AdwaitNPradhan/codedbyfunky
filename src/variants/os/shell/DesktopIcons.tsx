@@ -7,7 +7,7 @@ import { Icon, ShortcutBadge, type IconName } from '../icons'
 import { useOS } from '../store'
 import type { AppId, WinProps } from '../types'
 import { clamp, safeParse, store } from '../util'
-import { VERSION_FILES } from '../versions'
+import { WinIcon } from './WinIcon'
 import styles from '../os.module.css'
 
 const CELL = 96
@@ -109,13 +109,14 @@ export function DesktopIcons({ stagger }: { stagger: boolean }) {
       props: { path: 'versions' },
       right: true,
     })
-    for (const v of VERSION_FILES.filter((x) => x.desktop))
+    // Every project is an installed app on the desktop, with its own icon.
+    for (const p of data.projects)
       base.push({
-        id: v.file,
-        label: v.file,
-        icon: v.icon,
-        app: 'browser',
-        props: { v: v.key },
+        id: `project-${p.slug}`,
+        label: p.title,
+        icon: 'product',
+        app: 'product',
+        props: { slug: p.slug },
         right: true,
       })
     return base
@@ -419,7 +420,11 @@ export function DesktopIcons({ stagger }: { stagger: boolean }) {
             }}
             aria-label={it.href ? `${it.label}, opens in a new tab` : it.label}
           >
-            <Icon name={it.icon} size={48} />
+            {it.app === 'product' ? (
+              <WinIcon app={it.app} props={it.props} size={48} />
+            ) : (
+              <Icon name={it.icon} size={48} />
+            )}
             {it.href && (
               <span className={styles.badge}>
                 <ShortcutBadge />

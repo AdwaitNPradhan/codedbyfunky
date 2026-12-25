@@ -1,10 +1,15 @@
 'use client'
 
 import { useOS } from '../store'
-import { ACCENTS, WALLS, type AppProps } from '../types'
+import { ACCENTS, type AppProps } from '../types'
+import { WALL_LIST, wallImage } from '../walls'
 import ui from './apps.module.css'
 
-const WALL_LABEL = { teal: 'Teal harbour', ember: 'Ember dusk', slate: 'Slate night' } as const
+const WALL_GROUPS = [
+  { kind: 'scene', title: 'Live scenes' },
+  { kind: 'art', title: 'Artwork' },
+  { kind: 'photo', title: 'Photos I took' },
+] as const
 const ACCENT_HEX = { orange: '#ff6b35', sun: '#ffc83d', mint: '#5ee0a0', rose: '#ff8fb1' } as const
 
 export default function Settings(_: AppProps) {
@@ -14,15 +19,32 @@ export default function Settings(_: AppProps) {
     <div className={`${ui.scroll} ${ui.settings}`}>
       <fieldset className={ui.fieldset}>
         <legend>Wallpaper</legend>
-        <div className={ui.radios}>
-          {WALLS.map((w) => (
-            <label key={w} className={ui.radio}>
-              <input type="radio" name="wall" checked={s.wall === w} onChange={() => os.setSettings({ wall: w })} />
-              <span data-wall={w} className={ui.wallSwatch} />
-              {WALL_LABEL[w]}
-            </label>
-          ))}
-        </div>
+        {WALL_GROUPS.map((g) => (
+          <div key={g.kind} role="group" aria-label={g.title}>
+            <p className={ui.wallGroup}>{g.title}</p>
+            <div className={ui.walls}>
+              {WALL_LIST.filter((w) => w.kind === g.kind).map((w) => {
+                const img = wallImage(w.id)
+                return (
+                  <label key={w.id} className={ui.wallTile}>
+                    <input
+                      type="radio"
+                      name="wall"
+                      checked={s.wall === w.id}
+                      onChange={() => os.setSettings({ wall: w.id })}
+                    />
+                    <span
+                      data-wall={w.id}
+                      className={ui.wallSwatch}
+                      style={img ? { backgroundImage: `url(${img.thumb})` } : undefined}
+                    />
+                    {w.label}
+                  </label>
+                )
+              })}
+            </div>
+          </div>
+        ))}
       </fieldset>
       <fieldset className={ui.fieldset}>
         <legend>Accent</legend>
@@ -44,7 +66,7 @@ export default function Settings(_: AppProps) {
         </label>
         <label className={ui.check}>
           <input type="checkbox" checked={s.wall3d} onChange={(e) => os.setSettings({ wall3d: e.target.checked })} />
-          3D wallpaper (desktop with a mouse; off on phones and with reduced motion)
+          3D for live scenes (desktop with a mouse; off on phones and with reduced motion)
         </label>
         <label className={ui.check}>
           <input type="checkbox" checked={s.sound} onChange={(e) => os.setSettings({ sound: e.target.checked })} />

@@ -187,7 +187,7 @@ export function MobileShell({ stagger }: { stagger: boolean }) {
               onClick={() => os.open(a, a === 'files' ? { path: 'projects' } : {})}
             >
               <Icon name={META[a].icon} size={56} />
-              {META[a].label}
+              <span className={styles.hcap}>{META[a].label}</span>
             </m.button>
           ))}
           {(
@@ -207,7 +207,7 @@ export function MobileShell({ stagger }: { stagger: boolean }) {
               onClick={() => os.open('files', { path })}
             >
               <Icon name={icon} size={56} />
-              {label}
+              <span className={styles.hcap}>{label}</span>
             </m.button>
           ))}
           {data.projects
@@ -222,7 +222,7 @@ export function MobileShell({ stagger }: { stagger: boolean }) {
                 onClick={() => os.open('product', { slug: p.slug })}
               >
                 <WinIcon app="product" props={{ slug: p.slug }} size={56} />
-                {p.title}
+                <span className={styles.hcap}>{p.title}</span>
               </button>
             ))}
           {ig && (
@@ -233,7 +233,7 @@ export function MobileShell({ stagger }: { stagger: boolean }) {
                   <ShortcutBadge />
                 </span>
               </span>
-              Instagram
+              <span className={styles.hcap}>Instagram</span>
             </a>
           )}
         </nav>

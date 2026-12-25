@@ -205,7 +205,7 @@ export function PlainContent({ data, visible }: { data: SiteData; visible: boole
       <section aria-labelledby="p-old">
         <h2 id="p-old">Earlier versions of this site</h2>
         <ul>
-          {VERSION_FILES.filter((v) => v.desktop).map((v) => (
+          {VERSION_FILES.filter((v) => v.original).map((v) => (
             <li key={v.file}>
               <A href={versionPath(v.key)}>{v.file}</A>: {v.note}
             </li>
